@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture Dashboard — ดูสถิติคาร์บอน เลเวล และความสำเร็จของคุณ">
+    <title>Dashboard — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="dashboard-page">
+        <div class="container">
+
+            <!-- Welcome Banner -->
+            <div class="dashboard-welcome reveal">
+                <div class="welcome-content">
+                    <div class="welcome-info">
+                        <h1>สวัสดี, <span id="welcomeName">นักผจญภัย</span>! 👋</h1>
+                        <p>มาดูความก้าวหน้าการผจญภัยเพื่อโลกของคุณกัน</p>
+                    </div>
+                    <div class="welcome-avatar" id="welcomeAvatar">🧑‍🌾</div>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stat-card green">
+                    <span class="stat-icon">🏅</span>
+                    <div class="stat-value" id="statLevel">1</div>
+                    <div class="stat-label">เลเวล</div>
+                </div>
+                <div class="stat-card blue">
+                    <span class="stat-icon">🌍</span>
+                    <div class="stat-value" id="statCarbon">0 kg</div>
+                    <div class="stat-label">คาร์บอนที่ลดได้</div>
+                </div>
+                <div class="stat-card gold">
+                    <span class="stat-icon">🔥</span>
+                    <div class="stat-value" id="statStreak">0 วัน</div>
+                    <div class="stat-label">Streak</div>
+                </div>
+                <div class="stat-card red">
+                    <span class="stat-icon">⚔️</span>
+                    <div class="stat-value" id="statQuests">0</div>
+                    <div class="stat-label">ภารกิจสำเร็จ</div>
+                </div>
+            </div>
+
+            <!-- Tier & Level Progress Section -->
+            <div class="tier-section reveal">
+                <div class="tier-header">
+                    <div class="tier-badge-wrap">
+                        <div class="tier-badge-icon" id="tierBadgeIcon">🥉</div>
+                        <div class="tier-info">
+                            <div class="tier-name" id="tierName">Bronze</div>
+                            <div class="tier-rank-label">Tier Rank</div>
+                        </div>
+                    </div>
+                    <div class="tier-stats-right">
+                        <div class="tier-stat-item">
+                            <span class="tier-stat-label">Total XP</span>
+                            <span class="tier-stat-value" id="totalXPValue">0</span>
+                        </div>
+                        <div class="tier-stat-item">
+                            <span class="tier-stat-label">Level</span>
+                            <span class="tier-stat-value" id="currentLevelValue">1</span>
+                        </div>
+                        <div class="tier-stat-item">
+                            <span class="tier-stat-label">🪙 Coins</span>
+                            <span class="tier-stat-value" id="dashCoins">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level Progress -->
+                <div class="level-progress-wrap">
+                    <div class="level-progress-header">
+                        <div class="level-badge" id="levelBadge">LV.1</div>
+                        <div class="level-details">
+                            <h3 id="levelTitle">🌱 ผู้เริ่มต้น</h3>
+                            <span id="xpText">0 / 100 XP</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar progress-bar-gold">
+                        <div class="progress-fill" id="xpProgressFill" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <!-- Tier Progress -->
+                <div class="tier-progress-wrap">
+                    <div class="tier-progress-label">
+                        <span id="tierProgressLabel">Bronze → Silver</span>
+                        <span id="tierProgressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar progress-bar-tier">
+                        <div class="progress-fill tier-fill" id="tierProgressFill" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="dashboard-grid reveal">
+                <!-- Weekly Carbon Chart -->
+                <div class="chart-card">
+                    <h3>📊 Carbon Footprint รายสัปดาห์</h3>
+                    <div class="chart-container">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- XP Activity Chart -->
+                <div class="chart-card">
+                    <h3>⭐ XP ที่ได้รับรายสัปดาห์</h3>
+                    <div class="chart-container">
+                        <canvas id="xpActivityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score Breakdown + Category -->
+            <div class="dashboard-grid reveal">
+                <!-- Category Chart -->
+                <div class="chart-card">
+                    <h3>🍩 สัดส่วนคาร์บอนตามหมวด</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Score Breakdown -->
+                <div class="chart-card">
+                    <h3>📈 แหล่งที่มาของ XP</h3>
+                    <div class="score-breakdown" id="scoreBreakdown">
+                        <div class="score-source">
+                            <div class="source-icon">📝</div>
+                            <div class="source-info">
+                                <div class="source-name">บันทึกประจำวัน</div>
+                                <div class="source-bar-wrap">
+                                    <div class="source-bar" id="sourceBarLog" style="width:0%"></div>
+                                </div>
+                            </div>
+                            <span class="source-value" id="sourceValLog">0 XP</span>
+                        </div>
+                        <div class="score-source">
+                            <div class="source-icon">📸</div>
+                            <div class="source-info">
+                                <div class="source-name">สแกนใบเสร็จ</div>
+                                <div class="source-bar-wrap">
+                                    <div class="source-bar" id="sourceBarScan" style="width:0%"></div>
+                                </div>
+                            </div>
+                            <span class="source-value" id="sourceValScan">0 XP</span>
+                        </div>
+                        <div class="score-source">
+                            <div class="source-icon">⚔️</div>
+                            <div class="source-info">
+                                <div class="source-name">ภารกิจ</div>
+                                <div class="source-bar-wrap">
+                                    <div class="source-bar" id="sourceBarQuest" style="width:0%"></div>
+                                </div>
+                            </div>
+                            <span class="source-value" id="sourceValQuest">0 XP</span>
+                        </div>
+                        <div class="score-source">
+                            <div class="source-icon">👥</div>
+                            <div class="source-info">
+                                <div class="source-name">สังคม</div>
+                                <div class="source-bar-wrap">
+                                    <div class="source-bar" id="sourceBarSocial" style="width:0%"></div>
+                                </div>
+                            </div>
+                            <span class="source-value" id="sourceValSocial">0 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="chart-card reveal" style="margin-bottom:var(--space-6);">
+                <h3>⚡ ทำอะไรดี?</h3>
+                <div class="quick-actions">
+                    <a href="daily-log.html" class="quick-action-btn">
+                        <span class="action-icon">📝</span>
+                        <span class="action-text">บันทึกประจำวัน</span>
+                    </a>
+                    <a href="receipt-scan.html" class="quick-action-btn">
+                        <span class="action-icon">📸</span>
+                        <span class="action-text">สแกนใบเสร็จ</span>
+                    </a>
+                    <a href="map.html" class="quick-action-btn">
+                        <span class="action-icon">🗺️</span>
+                        <span class="action-text">สำรวจแผนที่</span>
+                    </a>
+                    <a href="advice.html" class="quick-action-btn">
+                        <span class="action-icon">⚔️</span>
+                        <span class="action-text">ดูภารกิจ</span>
+                    </a>
+                    <a href="friends.html" class="quick-action-btn">
+                        <span class="action-icon">👥</span>
+                        <span class="action-text">เพิ่มเพื่อน</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="chart-card reveal">
+                <h3>🏆 เหรียญความสำเร็จ</h3>
+                <div class="badges-grid" id="badgesGrid"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

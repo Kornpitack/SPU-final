@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture — ภารกิจลดคาร์บอนส่วนบุคคล คำแนะนำจาก AI">
+    <title>ภารกิจ — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/advice.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="advice-page">
+        <div class="container">
+
+            <!-- Title -->
+            <div class="page-title reveal">
+                <h1>⚔️ กระดานภารกิจ</h1>
+                <p>ทำภารกิจลดคาร์บอนเพื่อรับ XP และเหรียญ!</p>
+            </div>
+
+            <!-- Behavior Summary -->
+            <div class="behavior-summary reveal">
+                <div class="behavior-item">
+                    <span class="b-icon">🌍</span>
+                    <span class="b-value" id="behaviorCarbon">— kg/วัน</span>
+                    <span class="b-label">เฉลี่ย CO₂/วัน</span>
+                </div>
+                <div class="behavior-item">
+                    <span class="b-icon">🍽️</span>
+                    <span class="b-value" id="behaviorFood">—</span>
+                    <span class="b-label">อาหารที่ทานบ่อย</span>
+                </div>
+                <div class="behavior-item">
+                    <span class="b-icon">🚗</span>
+                    <span class="b-value" id="behaviorTransport">—</span>
+                    <span class="b-label">เดินทางบ่อยที่สุด</span>
+                </div>
+                <div class="behavior-item">
+                    <span class="b-icon">⚡</span>
+                    <span class="b-value" id="behaviorElec">— kWh/วัน</span>
+                    <span class="b-label">เฉลี่ยไฟฟ้า/วัน</span>
+                </div>
+            </div>
+
+            <!-- Carbon Reduction Ranking -->
+            <div class="card-game reveal" style="margin-bottom:var(--space-6);">
+                <h3 style="margin-bottom:var(--space-4);">📊 กิจกรรมที่ช่วยลดคาร์บอนได้มากที่สุด</h3>
+                <div id="carbonRanking">
+                    <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+                        <div
+                            style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:linear-gradient(135deg,rgba(82,183,136,0.15),rgba(82,183,136,0.05));border:1px solid rgba(82,183,136,0.3);">
+                            <span style="font-size:1.5rem;width:36px;text-align:center;">🥇</span>
+                            <div style="flex:1;">
+                                <strong>เดินเท้า/จักรยานแทนรถยนต์</strong>
+                                <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">ลดได้ ~4.0 kg
+                                    CO₂/วัน</div>
+                            </div>
+                            <span style="font-weight:700;color:var(--color-primary-700);font-size:var(--text-sm);">-4.0
+                                kg</span>
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(59,130,246,0.03));border:1px solid rgba(59,130,246,0.2);">
+                            <span style="font-size:1.5rem;width:36px;text-align:center;">🥈</span>
+                            <div style="flex:1;">
+                                <strong>กินมังสวิรัติแทนเนื้อวัว</strong>
+                                <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">ลดได้ ~6.5 kg
+                                    CO₂/มื้อ</div>
+                            </div>
+                            <span
+                                style="font-weight:700;color:var(--color-secondary-600);font-size:var(--text-sm);">-6.5
+                                kg</span>
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(245,158,11,0.03));border:1px solid rgba(245,158,11,0.2);">
+                            <span style="font-size:1.5rem;width:36px;text-align:center;">🥉</span>
+                            <div style="flex:1;">
+                                <strong>ใช้ขนส่งสาธารณะแทนรถส่วนตัว</strong>
+                                <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">ลดได้ ~3.5 kg
+                                    CO₂/วัน</div>
+                            </div>
+                            <span style="font-weight:700;color:#D97706;font-size:var(--text-sm);">-3.5 kg</span>
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-gray-50);border:1px solid var(--color-border);">
+                            <span style="font-size:1.5rem;width:36px;text-align:center;">4️⃣</span>
+                            <div style="flex:1;">
+                                <strong>ลดการใช้ไฟฟ้า 50%</strong>
+                                <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">ลดได้ ~2.5 kg
+                                    CO₂/วัน</div>
+                            </div>
+                            <span style="font-weight:700;color:var(--color-gray-600);font-size:var(--text-sm);">-2.5
+                                kg</span>
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-gray-50);border:1px solid var(--color-border);">
+                            <span style="font-size:1.5rem;width:36px;text-align:center;">5️⃣</span>
+                            <div style="flex:1;">
+                                <strong>เลือกสินค้า Eco-friendly</strong>
+                                <div style="font-size:var(--text-xs);color:var(--color-text-secondary);">ลดได้ ~1.5 kg
+                                    CO₂/ครั้ง</div>
+                            </div>
+                            <span style="font-weight:700;color:var(--color-gray-600);font-size:var(--text-sm);">-1.5
+                                kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quest Board -->
+            <div class="quest-board">
+                <div class="quest-board-header reveal">
+                    <h2>📋 ภารกิจที่รอคุณ</h2>
+                    <div class="quest-tabs">
+                        <button class="quest-tab active" data-tab="all">ทั้งหมด</button>
+                        <button class="quest-tab" data-tab="active">กำลังทำ</button>
+                        <button class="quest-tab" data-tab="completed">สำเร็จ</button>
+                        <button class="quest-tab" data-tab="transport">🚗</button>
+                        <button class="quest-tab" data-tab="food">🍽️</button>
+                        <button class="quest-tab" data-tab="energy">⚡</button>
+                        <button class="quest-tab" data-tab="special">⭐</button>
+                    </div>
+                </div>
+
+                <div class="quest-list reveal" id="questList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/advice.js"></script>
+</body>
+
+</html>

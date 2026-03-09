@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture — บันทึกไลฟ์สไตล์ประจำวันเพื่อติดตาม Carbon Footprint">
+    <title>บันทึกประจำวัน — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/daily-log.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="daily-log-page">
+        <div class="container">
+
+            <!-- Title -->
+            <div class="page-title reveal">
+                <h1>📝 บันทึกประจำวัน</h1>
+                <p>เลือกกิจกรรมที่คุณทำวันนี้ แล้วดูว่าคาร์บอนของคุณเท่าไร</p>
+            </div>
+
+            <div class="log-sections">
+
+                <!-- Food Section -->
+                <div class="log-section-card reveal">
+                    <h3>🍽️ อาหารที่รับประทานวันนี้</h3>
+                    <p
+                        style="color:var(--color-text-secondary); font-size:var(--text-sm); margin-bottom:var(--space-4);">
+                        เลือกได้หลายอย่าง — แต่ละมื้อที่คุณกินวันนี้
+                    </p>
+                    <div class="icon-selector" id="foodOptions">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Transport Section -->
+                <div class="log-section-card reveal">
+                    <h3>🚗 วิธีเดินทางวันนี้</h3>
+                    <p
+                        style="color:var(--color-text-secondary); font-size:var(--text-sm); margin-bottom:var(--space-4);">
+                        เลือกวิธีที่คุณใช้เดินทางรวมกันตลอดทั้งวัน
+                    </p>
+                    <div class="icon-selector" id="transportOptions">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Electricity Section -->
+                <div class="log-section-card reveal">
+                    <h3>⚡ การใช้ไฟฟ้า</h3>
+                    <p
+                        style="color:var(--color-text-secondary); font-size:var(--text-sm); margin-bottom:var(--space-4);">
+                        ประมาณการใช้ไฟฟ้าของคุณวันนี้ (kWh)
+                    </p>
+                    <div class="electricity-slider">
+                        <div class="slider-container">
+                            <span style="font-size:1.5rem;">💡</span>
+                            <input type="range" class="slider-input" id="electricitySlider" min="0" max="30" value="5"
+                                step="0.5">
+                            <span class="slider-value" id="electricityValue">5 kWh</span>
+                        </div>
+                        <div class="slider-labels">
+                            <span>0 kWh (ไม่ใช้เลย)</span>
+                            <span>30 kWh (ใช้มาก)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Daily Summary -->
+            <div class="daily-summary reveal" style="margin-top:var(--space-6);">
+                <h3>📊 สรุป Carbon Footprint วันนี้</h3>
+                <div class="daily-carbon-display" id="dailyCarbonDisplay">
+                    <div class="daily-carbon-value" id="dailyCarbonTotal">0.0</div>
+                    <div class="daily-carbon-unit">kg CO₂ / วัน</div>
+                </div>
+
+                <!-- Prediction -->
+                <div style="
+          background: var(--color-gray-50); border-radius: var(--radius-md);
+          padding: var(--space-3) var(--space-4); margin: var(--space-4) auto;
+          max-width: 500px; font-size: var(--text-sm); color: var(--color-text-secondary);
+        " id="weeklyPrediction">
+                    <span>📈 บันทึกข้อมูลเพื่อดูการพยากรณ์</span>
+                </div>
+
+                <div class="daily-breakdown">
+                    <div class="breakdown-item">
+                        <span class="breakdown-icon">🍽️</span>
+                        <span class="breakdown-value" id="foodCarbon">0.0 kg</span>
+                        <span class="breakdown-label">อาหาร</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-icon">🚗</span>
+                        <span class="breakdown-value" id="transportCarbon">0.0 kg</span>
+                        <span class="breakdown-label">เดินทาง</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-icon">⚡</span>
+                        <span class="breakdown-value" id="electricityCarbon">0.0 kg</span>
+                        <span class="breakdown-label">ไฟฟ้า</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-lg mt-6" onclick="saveDailyLogData()" style="min-width:200px;">
+                    💾 บันทึกข้อมูลวันนี้
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/daily-log.js"></script>
+</body>
+
+</html>

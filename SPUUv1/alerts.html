@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture — แจ้งเตือนสภาพแวดล้อมในชุมชน Crowdsourcing">
+    <title>แจ้งเตือนชุมชน — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/alerts.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="alerts-page">
+        <div class="container">
+
+            <!-- Title -->
+            <div class="page-title reveal">
+                <h1>🔔 แจ้งเตือนสิ่งแวดล้อมชุมชน</h1>
+                <p>ร่วมกันติดตามและรายงานปัญหาสิ่งแวดล้อมในพื้นที่ของคุณ</p>
+            </div>
+
+            <!-- Alert Stats -->
+            <div class="alert-stats reveal">
+                <div class="alert-stat-card">
+                    <span class="stat-icon">🔴</span>
+                    <div class="stat-value" style="color:var(--color-danger-500);" id="alertCritical">0</div>
+                    <div class="stat-label">วิกฤต</div>
+                </div>
+                <div class="alert-stat-card">
+                    <span class="stat-icon">🟡</span>
+                    <div class="stat-value" style="color:#F48C06;" id="alertWarning">0</div>
+                    <div class="stat-label">เตือนภัย</div>
+                </div>
+                <div class="alert-stat-card">
+                    <span class="stat-icon">📋</span>
+                    <div class="stat-value" id="alertTotal">0</div>
+                    <div class="stat-label">รายงานทั้งหมด</div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="gap:var(--space-6);">
+                <div>
+                    <!-- Report New Issue -->
+                    <div class="report-section reveal">
+                        <h3>📍 แจ้งปัญหาสิ่งแวดล้อม</h3>
+                        <div class="form-group">
+                            <label class="form-label">ประเภทปัญหา</label>
+                            <select class="form-select" id="communityReportType">
+                                <option value="">เลือกประเภท</option>
+                                <option value="trash">🗑️ ถังขยะเต็ม/ล้น</option>
+                                <option value="water">💧 น้ำขัง/คลองเสีย</option>
+                                <option value="air">🚬 มลพิษทางอากาศ</option>
+                                <option value="noise">🔊 มลพิษทางเสียง</option>
+                                <option value="disease">🦠 จุดเสี่ยงเชื้อโรค</option>
+                                <option value="deforest">🌳 ตัดไม้/ทำลายป่า</option>
+                                <option value="fire">🔥 จุดเสี่ยงไฟไหม้</option>
+                                <option value="pm25">🌫️ PM2.5 สูง</option>
+                                <option value="bicycle">🚲 จุดยืมจักรยาน</option>
+                                <option value="other">📋 อื่นๆ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">สถานที่</label>
+                            <input type="text" class="form-input" id="communityReportLocation"
+                                placeholder="เช่น ซอยรามอินทรา 34">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">รายละเอียด</label>
+                            <textarea class="form-input" id="communityReportDesc" rows="4"
+                                placeholder="อธิบายปัญหาที่พบ..." style="resize:vertical;"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">แนบรูปถ่าย (ถ้ามี)</label>
+                            <div class="upload-photo-zone" onclick="document.getElementById('photoInput').click()">
+                                <span style="font-size:2rem;display:block;margin-bottom:var(--space-2);">📷</span>
+                                <p style="margin:0;font-size:var(--text-sm);color:var(--color-text-secondary);">
+                                    คลิกเพื่อแนบรูป</p>
+                            </div>
+                            <input type="file" id="photoInput" accept="image/*" capture="camera" class="hidden">
+                        </div>
+                        <button class="btn btn-primary btn-block btn-lg" onclick="submitCommunityReport()">
+                            📤 ส่งรายงาน (+20 XP)
+                        </button>
+                    </div>
+
+                    <!-- Community Leaderboard -->
+                    <div class="community-board reveal" style="margin-top:var(--space-6);">
+                        <h3>🏆 ผู้รายงานดีเด่น</h3>
+                        <div class="reporter-list" id="leaderboard"></div>
+                    </div>
+                </div>
+
+                <!-- Alert Feed -->
+                <div>
+                    <h3 style="margin-bottom:var(--space-4);" class="reveal">📢 รายงานล่าสุดจากชุมชน</h3>
+                    <div class="alert-feed reveal" id="alertFeed"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/alerts.js"></script>
+</body>
+
+</html>

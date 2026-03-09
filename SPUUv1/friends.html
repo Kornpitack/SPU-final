@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture เพื่อน — ค้นหาเพื่อน เพิ่มเพื่อน และดู Leaderboard">
+    <title>เพื่อน — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/friends.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="friends-page">
+        <div class="container">
+
+            <!-- Banner -->
+            <div class="friends-banner reveal">
+                <div class="friends-banner-content">
+                    <div>
+                        <h1>👥 เพื่อนผจญภัย</h1>
+                        <p>ค้นหาเพื่อน เปรียบเทียบผลงาน และแข่งขันกันลดคาร์บอน!</p>
+                    </div>
+                    <div class="friends-count-badge">
+                        <span class="count-num" id="friendCount">0</span>
+                        <span class="count-label">เพื่อน</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="search-section reveal">
+                <h3>🔍 ค้นหาเพื่อน</h3>
+                <div class="search-bar">
+                    <input type="text" id="friendSearchInput" placeholder="ค้นหาด้วยชื่อหรืออีเมล..."
+                        autocomplete="off">
+                </div>
+                <div id="searchResults">
+                    <div class="search-hint">พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา</div>
+                </div>
+            </div>
+
+            <!-- Friends Grid: List + Leaderboard -->
+            <div class="friends-grid">
+
+                <!-- Friends List -->
+                <div class="friends-list-section reveal">
+                    <div class="section-header">
+                        <h3>📋 รายชื่อเพื่อน</h3>
+                    </div>
+                    <div id="friendsList"></div>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="leaderboard-section reveal">
+                    <div class="section-header">
+                        <h3>🏆 Leaderboard</h3>
+                    </div>
+                    <div class="lb-sort-tabs">
+                        <button class="lb-sort-tab active" data-sort="totalXP">⭐ XP</button>
+                        <button class="lb-sort-tab" data-sort="level">🏅 Level</button>
+                        <button class="lb-sort-tab" data-sort="totalCarbonSaved">🌍 CO₂</button>
+                    </div>
+                    <div id="leaderboardList"></div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/friends.js"></script>
+</body>
+
+</html>

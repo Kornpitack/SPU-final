@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture — สแกนใบเสร็จเพื่อคำนวณ Carbon Footprint">
+    <title>สแกนใบเสร็จ — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/receipt.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="receipt-page">
+        <div class="container">
+
+            <!-- Title -->
+            <div class="page-title reveal">
+                <h1>📸 สแกนใบเสร็จ</h1>
+                <p>อัปโหลดรูปใบเสร็จ แล้วให้ AI คำนวณ Carbon Footprint ให้อัตโนมัติ</p>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone reveal" id="uploadZone">
+                <div class="scan-overlay" id="scanOverlay">
+                    <div class="scan-line"></div>
+                    <span class="scan-text">🤖 AI กำลังสแกนใบเสร็จ...</span>
+                </div>
+                <span class="upload-icon">📄</span>
+                <h3>วางรูปใบเสร็จที่นี่</h3>
+                <p>คลิกเพื่อเลือกไฟล์ หรือลากไฟล์มาวาง</p>
+                <p style="font-size:var(--text-xs); color:var(--color-gray-400); margin-top: var(--space-2)">
+                    รองรับ JPG, PNG, WEBP
+                </p>
+                <div class="upload-preview" id="uploadPreview"></div>
+                <input type="file" id="fileInput" accept="image/*" capture="camera" class="hidden">
+            </div>
+
+            <!-- Demo Button -->
+            <div style="text-align:center; margin-bottom:var(--space-6);" class="reveal">
+                <button class="btn btn-secondary" onclick="demoScan()">
+                    🎮 สแกนตัวอย่าง (Demo)
+                </button>
+            </div>
+
+            <!-- Results -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-grid">
+                    <!-- Products Found -->
+                    <div class="card-game reveal">
+                        <h3 style="margin-bottom:var(--space-4);">🛒 สินค้าที่พบ</h3>
+                        <div class="product-list" id="productList">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Carbon Total -->
+                    <div class="card-game reveal">
+                        <h3 style="margin-bottom:var(--space-4);">🌍 Carbon Footprint</h3>
+                        <div class="carbon-meter">
+                            <div class="carbon-total" id="carbonTotal">0.00</div>
+                            <div class="carbon-unit">kg CO₂</div>
+                        </div>
+                        <div style="text-align:center; margin-top:var(--space-4);">
+                            <div class="progress-bar" style="height:16px;">
+                                <div class="progress-fill" id="carbonBar" style="width:40%"></div>
+                            </div>
+                            <p
+                                style="font-size:var(--text-xs); color:var(--color-text-secondary); margin-top: var(--space-2)">
+                                เทียบกับค่าเฉลี่ย
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alternatives -->
+                <div class="card-game alternatives-section reveal">
+                    <h3 style="margin-bottom:var(--space-4);">💡 เปลี่ยนสินค้าเพื่อลดคาร์บอน</h3>
+                    <div id="alternativesList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/receipt-scan.js"></script>
+</body>
+
+</html>

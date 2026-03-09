@@ -1,0 +1,135 @@
+/* ============================================
+   FreshEcoCleanFuture — Design Tokens
+   Adventure / RPG / Nature Theme
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Press+Start+2P&display=swap');
+
+:root {
+  /* ── Primary Colors ── */
+  --color-primary-900: #1B4332;
+  --color-primary-800: #2D6A4F;
+  --color-primary-700: #40916C;
+  --color-primary-600: #52B788;
+  --color-primary-500: #74C69D;
+  --color-primary-400: #95D5B2;
+  --color-primary-300: #B7E4C7;
+  --color-primary-200: #D8F3DC;
+  --color-primary-100: #EDFCF2;
+
+  /* ── Secondary (Sky / Ocean) ── */
+  --color-secondary-900: #023E8A;
+  --color-secondary-800: #0077B6;
+  --color-secondary-700: #0096C7;
+  --color-secondary-600: #00B4D8;
+  --color-secondary-500: #48CAE4;
+  --color-secondary-400: #90E0EF;
+  --color-secondary-300: #ADE8F4;
+  --color-secondary-200: #CAF0F8;
+  --color-secondary-100: #E8FAFF;
+
+  /* ── Accent (Gold / Amber) ── */
+  --color-accent-600: #E8A800;
+  --color-accent-500: #FFD60A;
+  --color-accent-400: #FFE45C;
+  --color-accent-300: #FFF0A0;
+  --color-accent-200: #FFF8D6;
+
+  /* ── Danger / Red Markers ── */
+  --color-danger-600: #C1121F;
+  --color-danger-500: #E5383B;
+  --color-danger-400: #FF6B6B;
+  --color-danger-300: #FFADAD;
+
+  /* ── Neutral ── */
+  --color-white: #FFFFFF;
+  --color-gray-50: #F8FAFB;
+  --color-gray-100: #F1F5F4;
+  --color-gray-200: #E2E8E6;
+  --color-gray-300: #C4D0CC;
+  --color-gray-400: #8FA39C;
+  --color-gray-500: #607A72;
+  --color-gray-600: #3D5049;
+  --color-gray-700: #2A3733;
+  --color-gray-800: #1A2421;
+  --color-gray-900: #0D1412;
+
+  /* ── Semantic ── */
+  --color-bg: var(--color-gray-50);
+  --color-surface: var(--color-white);
+  --color-text: var(--color-gray-800);
+  --color-text-secondary: var(--color-gray-500);
+  --color-border: var(--color-gray-200);
+
+  /* ── Gradients ── */
+  --gradient-hero: linear-gradient(135deg, #2D6A4F 0%, #0096C7 50%, #48CAE4 100%);
+  --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(183,228,199,0.3));
+  --gradient-gold: linear-gradient(135deg, #FFD60A, #FFC300, #E8A800);
+  --gradient-nature: linear-gradient(180deg, #D8F3DC 0%, #CAF0F8 100%);
+  --gradient-dark: linear-gradient(135deg, #1A2421 0%, #2A3733 100%);
+  --gradient-quest-common: linear-gradient(135deg, #B7E4C7, #95D5B2);
+  --gradient-quest-rare: linear-gradient(135deg, #48CAE4, #0096C7);
+  --gradient-quest-epic: linear-gradient(135deg, #FFD60A, #E8A800);
+  --gradient-quest-legendary: linear-gradient(135deg, #E5383B, #FFD60A);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.16);
+  --shadow-glow-green: 0 0 20px rgba(82,183,136,0.4);
+  --shadow-glow-blue: 0 0 20px rgba(72,202,228,0.4);
+  --shadow-glow-gold: 0 0 20px rgba(255,214,10,0.5);
+  --shadow-glow-red: 0 0 20px rgba(229,56,59,0.4);
+  --shadow-inner: inset 0 2px 4px rgba(0,0,0,0.06);
+
+  /* ── Border Radius ── */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* ── Typography ── */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-pixel: 'Press Start 2P', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  /* ── Spacing ── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ── Transitions ── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Z-index ── */
+  --z-dropdown: 100;
+  --z-header: 200;
+  --z-modal: 300;
+  --z-tooltip: 400;
+  --z-notification: 500;
+}

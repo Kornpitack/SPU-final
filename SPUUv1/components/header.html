@@ -1,0 +1,102 @@
+<!-- FreshEcoCleanFuture — Shared Header Component -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <!-- Logo -->
+    <a href="index.html" class="header-logo">
+      <div class="logo-icon">🌿</div>
+      <div>
+        <div class="logo-text">FreshEcoClean</div>
+        <div class="logo-sub">Eco Adventure</div>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="header-nav" id="headerNav">
+      <a href="dashboard.html" class="nav-link" data-page="dashboard">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a href="map.html" class="nav-link" data-page="map">
+        <span class="nav-icon">🗺️</span> แผนที่
+      </a>
+      <a href="receipt-scan.html" class="nav-link" data-page="receipt-scan">
+        <span class="nav-icon">📸</span> สแกน
+      </a>
+      <a href="daily-log.html" class="nav-link" data-page="daily-log">
+        <span class="nav-icon">📝</span> บันทึก
+      </a>
+      <a href="advice.html" class="nav-link" data-page="advice">
+        <span class="nav-icon">⚔️</span> ภารกิจ
+      </a>
+      <a href="eco-food.html" class="nav-link" data-page="eco-food">
+        <span class="nav-icon">🍽️</span> เมนู Eco
+      </a>
+      <a href="contacts.html" class="nav-link" data-page="contacts">
+        <span class="nav-icon">📞</span> ติดต่อ
+      </a>
+      <a href="friends.html" class="nav-link" data-page="friends">
+        <span class="nav-icon">👥</span> เพื่อน
+      </a>
+    </nav>
+
+    <!-- User Section -->
+    <div class="header-user">
+      <div class="user-xp-bar" id="headerXpBar">
+        <span class="xp-level" id="headerLevel">LV.1</span>
+        <div class="xp-bar-mini">
+          <div class="xp-bar-mini-fill" id="headerXpFill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="user-coins" id="headerCoins">
+        <span>🪙</span>
+        <span id="headerCoinCount">0</span>
+      </div>
+      <button class="user-avatar-btn" id="headerAvatarBtn" title="โปรไฟล์">
+        🧑‍🌾
+      </button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="dashboard.html" class="nav-link" data-page="dashboard">
+      <span class="nav-icon">🏠</span> Dashboard
+    </a>
+    <a href="map.html" class="nav-link" data-page="map">
+      <span class="nav-icon">🗺️</span> แผนที่
+    </a>
+    <a href="receipt-scan.html" class="nav-link" data-page="receipt-scan">
+      <span class="nav-icon">📸</span> สแกนใบเสร็จ
+    </a>
+    <a href="daily-log.html" class="nav-link" data-page="daily-log">
+      <span class="nav-icon">📝</span> บันทึกประจำวัน
+    </a>
+    <a href="advice.html" class="nav-link" data-page="advice">
+      <span class="nav-icon">⚔️</span> ภารกิจ
+    </a>
+    <a href="eco-food.html" class="nav-link" data-page="eco-food">
+      <span class="nav-icon">🍽️</span> เมนู Eco
+    </a>
+    <a href="contacts.html" class="nav-link" data-page="contacts">
+      <span class="nav-icon">📞</span> ติดต่อหน่วยงาน
+    </a>
+    <a href="friends.html" class="nav-link" data-page="friends">
+      <span class="nav-icon">👥</span> เพื่อน
+    </a>
+    <div
+      style="padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); margin-top: var(--space-2);">
+      <div class="user-xp-bar" style="margin-bottom: var(--space-2);">
+        <span class="xp-level" id="mobileLevel">LV.1</span>
+        <div class="xp-bar-mini" style="flex:1">
+          <div class="xp-bar-mini-fill" id="mobileXpFill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="user-coins">
+        <span>🪙</span>
+        <span id="mobileCoinCount">0</span> coins
+      </div>
+    </div>
+  </nav>
+</header>

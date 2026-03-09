@@ -1,0 +1,256 @@
+/* ============================================
+   FreshEcoCleanFuture — Daily Log Styles
+   ============================================ */
+
+.daily-log-page {
+    padding-top: 90px;
+    padding-bottom: var(--space-12);
+    background: var(--gradient-nature);
+    min-height: 100vh;
+}
+
+.daily-log-page .page-title {
+    text-align: center;
+    margin-bottom: var(--space-8);
+}
+
+.daily-log-page .page-title h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-2);
+}
+
+.daily-log-page .page-title p {
+    color: var(--color-text-secondary);
+}
+
+/* ── Log Sections ── */
+.log-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.log-section-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.log-section-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-hero);
+}
+
+.log-section-card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    font-size: var(--text-xl);
+}
+
+/* ── Icon Selectors ── */
+.icon-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: var(--space-3);
+}
+
+.icon-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: var(--color-surface);
+    text-align: center;
+}
+
+.icon-option:hover {
+    border-color: var(--color-primary-400);
+    background: var(--color-primary-100);
+    transform: translateY(-2px);
+}
+
+.icon-option.selected {
+    border-color: var(--color-primary-600);
+    background: var(--color-primary-100);
+    box-shadow: var(--shadow-glow-green);
+}
+
+.icon-option .item-icon {
+    font-size: 2rem;
+    display: block;
+}
+
+.icon-option .item-label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.7rem;
+    color: var(--color-gray-600);
+}
+
+.icon-option .item-carbon {
+    font-size: 0.6rem;
+    color: var(--color-text-secondary);
+}
+
+/* ── Electricity Slider ── */
+.electricity-slider {
+    padding: var(--space-4) 0;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+
+.slider-input {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--color-gray-200);
+    outline: none;
+    transition: background var(--transition-fast);
+}
+
+.slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: var(--gradient-hero);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+}
+
+.slider-input::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: var(--shadow-glow-green);
+}
+
+.slider-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    color: var(--color-primary-700);
+    min-width: 80px;
+    text-align: right;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+}
+
+/* ── Daily Carbon Summary ── */
+.daily-summary {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--color-primary-400);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.daily-summary h3 {
+    margin-bottom: var(--space-4);
+    justify-content: center;
+}
+
+.daily-carbon-display {
+    margin: var(--space-6) 0;
+}
+
+.daily-carbon-value {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 900;
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.daily-carbon-unit {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-2);
+}
+
+.daily-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-8);
+    margin-top: var(--space-6);
+    flex-wrap: wrap;
+}
+
+.breakdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.breakdown-icon {
+    font-size: 1.5rem;
+}
+
+.breakdown-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-gray-700);
+}
+
+.breakdown-label {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .icon-selector {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .icon-selector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .daily-carbon-value {
+        font-size: 3rem;
+    }
+
+    .daily-breakdown {
+        gap: var(--space-4);
+    }
+}

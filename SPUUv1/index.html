@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="FreshEcoCleanFuture — เว็บไซต์ติดตาม Carbon Footprint แบบเกมผจญภัย ร่วมลดคาร์บอนไปด้วยกัน!">
+    <title>FreshEcoCleanFuture — เริ่มต้นผจญภัย</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/signup.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Hero / Auth Section -->
+    <section class="signup-hero">
+        <div class="leaf-particles"></div>
+
+        <div class="auth-container">
+            <!-- Auth Card -->
+            <div class="auth-card" id="authSection">
+                <div class="auth-header">
+                    <span class="auth-logo">🌍</span>
+                    <h1 class="auth-title">FreshEcoCleanFuture</h1>
+                    <p class="auth-subtitle">ร่วมผจญภัยเพื่อโลกที่สะอาด ติดตาม Carbon Footprint และทำภารกิจลดคาร์บอน!
+                    </p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-target="signupPanel">สมัครสมาชิก</button>
+                    <button class="auth-tab" data-target="loginPanel">เข้าสู่ระบบ</button>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div class="auth-form-panel active" id="signupPanel">
+                    <form class="auth-form" id="signupForm">
+                        <div class="form-group">
+                            <label class="form-label" for="signupName">👤 ชื่อในเกม</label>
+                            <input type="text" class="form-input" id="signupName" placeholder="ตั้งชื่อตัวละครของคุณ"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="signupEmail">📧 อีเมล</label>
+                            <input type="email" class="form-input" id="signupEmail" placeholder="your@email.com"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="signupPassword">🔒 รหัสผ่าน</label>
+                            <input type="password" class="form-input" id="signupPassword"
+                                placeholder="อย่างน้อย 6 ตัวอักษร" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">🚀 เริ่มผจญภัย!</button>
+                    </form>
+                </div>
+
+                <!-- Login Form -->
+                <div class="auth-form-panel" id="loginPanel">
+                    <form class="auth-form" id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label" for="loginEmail">📧 อีเมล</label>
+                            <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="loginPassword">🔒 รหัสผ่าน</label>
+                            <input type="password" class="form-input" id="loginPassword" placeholder="รหัสผ่านของคุณ"
+                                required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">🔑 เข้าสู่ระบบ</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Profile Setup Wizard -->
+            <div class="auth-card setup-wizard" id="setupSection">
+                <div class="auth-header">
+                    <span class="auth-logo">🎮</span>
+                    <h2 class="auth-title" style="font-size:var(--text-2xl)">ตั้งค่าโปรไฟล์</h2>
+                    <p class="auth-subtitle">บอกเราเกี่ยวกับไลฟ์สไตล์ของคุณ</p>
+                </div>
+
+                <!-- Wizard Steps Indicator -->
+                <div class="wizard-steps">
+                    <div class="wizard-step active">
+                        <div class="wizard-step-num">1</div>
+                    </div>
+                    <div class="wizard-step-line"></div>
+                    <div class="wizard-step">
+                        <div class="wizard-step-num">2</div>
+                    </div>
+                    <div class="wizard-step-line"></div>
+                    <div class="wizard-step">
+                        <div class="wizard-step-num">3</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Travel -->
+                <div class="wizard-content active" id="wizardStep1">
+                    <h3 style="text-align:center; margin-bottom:var(--space-4);">🚗 คุณเดินทางอย่างไร?</h3>
+                    <div class="lifestyle-grid">
+                        <div class="lifestyle-option selected" data-category="travel" data-value="walk"
+                            onclick="selectLifestyle(this)">
+                            <span class="option-icon">🚶</span>
+                            <span class="option-label">เดินเท้า / จักรยาน</span>
+                        </div>
+                        <div class="lifestyle-option" data-category="travel" data-value="public"
+                            onclick="selectLifestyle(this)">
+                            <span class="option-icon">🚌</span>
+                            <span class="option-label">ขนส่งสาธารณะ</span>
+                        </div>
+                        <div class="lifestyle-option" data-category="travel" data-value="car"
+                            onclick="selectLifestyle(this)">
+                            <span class="option-icon">🚗</span>
+                            <span class="option-label">รถยนต์ส่วนตัว</span>
+                        </div>
+                        <div class="lifestyle-option" data-category="travel" data-value="motorbike"
+                            onclick="selectLifestyle(this)">
+                            <span class="option-icon">🏍️</span>
+                            <span class="option-label">มอเตอร์ไซค์</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="nextWizardStep()">ถัดไป →</button>
+                </div>
+
+                <!-- Step 2: Electricity -->
+                <div class="wizard-content" id="wizardStep2">
+                    <h3 style="text-align:center; margin-bottom:var(--space-4);">⚡ การใช้ไฟฟ้าของคุณ</h3>
+                    <div class="lifestyle-grid">
+                        <div class="lifestyle-option" data-category="electricity" data-value="low"
+                            onclick="selectLifestyle(this)">
+                            <span class="option-icon">💡</span>
+                            <span class="option-label">ใช้น้อย (&lt;100 หน่วย/เดือน)</span>
+                        </div>
+                        <div class="lifestyle-option selected" data-category="electricity" data-value="medium"
+                            onclick="selectLifestyle(this)">
+                            <span class="option-icon">🔌</span>
+                            <span class="option-label">ปานกลาง (100-300 หน่วย)</span>
+                        </div>
+                        <div class="lifestyle-option" data-category="electricity" data-value="high"
+                            onclick="selectLifestyle(this)">
+                            <span class="option-icon">⚡</span>
+                            <span class="option-label">ใช้มาก (300-500 หน่วย)</span>
+                        </div>
+                        <div class="lifestyle-option" data-category="electricity" data-value="very_high"
+                            onclick="selectLifestyle(this)">
+                            <span class="option-icon">🏭</span>
+                            <span class="option-label">ใช้มากมาย (&gt;500 หน่วย)</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="btn btn-secondary" onclick="prevWizardStep()" style="flex:1">← ย้อนกลับ</button>
+                        <button class="btn btn-primary" onclick="nextWizardStep()" style="flex:1">ถัดไป →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Avatar -->
+                <div class="wizard-content" id="wizardStep3">
+                    <h3 style="text-align:center; margin-bottom:var(--space-4);">🎨 สร้างตัวละครของคุณ</h3>
+                    <div class="avatar-builder">
+                        <div class="avatar-preview" id="avatarPreview">🧑‍🌾</div>
+
+                        <div class="avatar-options">
+                            <span class="avatar-option-label">เลือกตัวละคร</span>
+                            <div class="avatar-choices" id="characterChoices"></div>
+                        </div>
+
+                        <div class="avatar-options">
+                            <span class="avatar-option-label">เลือกสัญลักษณ์ <span
+                                    id="accessoryPreview">🌿</span></span>
+                            <div class="avatar-choices" id="accessoryChoices"></div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 mt-6">
+                        <button class="btn btn-secondary" onclick="prevWizardStep()" style="flex:1">← ย้อนกลับ</button>
+                        <button class="btn btn-gold btn-lg" onclick="completeSetup()" style="flex:1">⚔️
+                            เริ่มผจญภัย!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Initialize avatar on wizard step 3
+        document.addEventListener('DOMContentLoaded', () => {
+            AvatarSystem.init();
+        });
+    </script>
+</body>
+
+</html>

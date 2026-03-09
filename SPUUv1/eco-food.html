@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture — แนะนำเมนูอาหารลดคาร์บอน">
+    <title>เมนู Eco — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/eco-food.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="eco-food-page">
+        <div class="container">
+
+            <!-- Title -->
+            <div class="page-title reveal">
+                <h1>🍽️ เมนูอาหาร Eco</h1>
+                <p>เลือกเมนูอาหารที่ช่วยลดคาร์บอน พร้อมดูค่า CO₂ ต่อจาน</p>
+            </div>
+
+            <!-- Carbon Summary -->
+            <div class="food-carbon-summary reveal">
+                <div class="fcs-item">
+                    <span class="fcs-icon">🌿</span>
+                    <div class="fcs-value" id="lowCarbonCount">0</div>
+                    <div class="fcs-label">เมนูคาร์บอนต่ำ</div>
+                </div>
+                <div class="fcs-item">
+                    <span class="fcs-icon">⚖️</span>
+                    <div class="fcs-value" id="avgCarbon">0</div>
+                    <div class="fcs-label">ค่าเฉลี่ย kg CO₂</div>
+                </div>
+                <div class="fcs-item">
+                    <span class="fcs-icon">💡</span>
+                    <div class="fcs-value" id="saveTip">—</div>
+                    <div class="fcs-label">ประหยัดได้สูงสุด</div>
+                </div>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="food-filter-bar reveal">
+                <input type="text" id="foodSearch" placeholder="🔍 ค้นหาเมนู..." autocomplete="off">
+                <div class="food-tabs">
+                    <button class="food-tab active" data-level="all">ทั้งหมด</button>
+                    <button class="food-tab" data-level="low">🌿 คาร์บอนต่ำ</button>
+                    <button class="food-tab" data-level="medium">⚠️ ปานกลาง</button>
+                    <button class="food-tab" data-level="high">🔴 สูง</button>
+                </div>
+            </div>
+
+            <!-- Food Cards Grid -->
+            <div class="food-grid" id="foodGrid">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Tips Section -->
+            <div class="eco-tips-section reveal">
+                <h3>💡 เคล็ดลับลดคาร์บอนจากอาหาร</h3>
+                <div class="eco-tips-grid">
+                    <div class="eco-tip-card">
+                        <span class="tip-icon">🥬</span>
+                        <h4>กินผักมากขึ้น</h4>
+                        <p>ผักมีคาร์บอนต่ำกว่าเนื้อสัตว์ 10-50 เท่า</p>
+                    </div>
+                    <div class="eco-tip-card">
+                        <span class="tip-icon">🏪</span>
+                        <h4>ซื้อของท้องถิ่น</h4>
+                        <p>ลด food miles จากการขนส่งระยะไกล</p>
+                    </div>
+                    <div class="eco-tip-card">
+                        <span class="tip-icon">🍚</span>
+                        <h4>ลดอาหารเหลือทิ้ง</h4>
+                        <p>อาหารที่ทิ้งสร้าง CO₂ จากการย่อยสลาย</p>
+                    </div>
+                    <div class="eco-tip-card">
+                        <span class="tip-icon">🌾</span>
+                        <h4>เลือกธัญพืช</h4>
+                        <p>ข้าว ถั่ว ธัญพืช = โปรตีนคาร์บอนต่ำ</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/eco-food.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshEcoCleanFuture — แผนที่สิ่งแวดล้อมอ้างอิงจากแผนที่จริง">
+    <title>แผนที่สิ่งแวดล้อม — FreshEcoCleanFuture</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+
+    <link rel="stylesheet" href="css/map.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="map-page">
+        <div class="map-container">
+
+            <!-- Real Map Area -->
+            <div class="game-map-area">
+                <div id="leafletMap"></div>
+
+                <!-- HUD Overlay -->
+                <div class="map-hud">
+                    <div class="hud-card">
+                        <span class="hud-icon">🧑‍🌾</span>
+                        <div>
+                            <div class="hud-label">ผู้เล่น</div>
+                            <div class="hud-value" id="hudPlayerName">นักผจญภัย</div>
+                        </div>
+                    </div>
+                    <div class="hud-card">
+                        <span class="hud-icon">⭐</span>
+                        <div>
+                            <div class="hud-label">เลเวล</div>
+                            <div class="hud-value" id="hudLevel">LV.1</div>
+                        </div>
+                    </div>
+                    <div class="hud-card">
+                        <span class="hud-icon">🔴</span>
+                        <div>
+                            <div class="hud-label">จุดแจ้งเตือน</div>
+                            <div class="hud-value" id="hudIssueCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Controls -->
+                <div class="map-controls">
+                    <button class="map-ctrl-btn" id="btnLocateMe" title="ตำแหน่งของฉัน">📍</button>
+                    <button class="map-ctrl-btn"
+                        onclick="document.getElementById('mapSidebar').classList.toggle('collapsed')"
+                        title="เปิด/ปิดแถบด้านข้าง">📋</button>
+                </div>
+
+                <!-- Player Pulse (on map center) -->
+                <div class="player-pulse" id="playerPulse">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-dot">
+                        <span id="playerAvatarOnMap">🧑‍🌾</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="map-sidebar" id="mapSidebar">
+                <div class="sidebar-header">
+                    <h2>🗺️ จุดปัญหาสิ่งแวดล้อม</h2>
+                    <button class="sidebar-toggle" id="sidebarToggle" title="ซ่อน">▶</button>
+                </div>
+
+                <div class="sidebar-content">
+                    <!-- Legend -->
+                    <div class="map-legend">
+                        <h4>สัญลักษณ์</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-dot red"></span>
+                                <span>วิกฤต — ต้องดำเนินการเร่งด่วน</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot orange"></span>
+                                <span>เตือน — ควรเฝ้าระวัง</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot blue"></span>
+                                <span>ทั่วไป — ข้อมูลสิ่งแวดล้อม</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot green"></span>
+                                <span>🚲 บริการ / จุดยืมจักรยาน</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background:#48CAE4;"></span>
+                                <span>📍 ตำแหน่งของคุณ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="padding:var(--space-3);border-radius:var(--radius-sm);background:rgba(255,255,255,0.05);margin-bottom:var(--space-4);font-size:var(--text-xs);color:rgba(255,255,255,0.5);">
+                        📍 แผนที่จริงจาก OpenStreetMap | คลิก marker เพื่อดูรายละเอียด
+                    </div>
+
+                    <!-- Issue Cards -->
+                    <h4
+                        style="font-size:var(--text-xs);color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-3);">
+                        ปัญหาที่รายงาน</h4>
+                    <div class="issue-cards" id="issueCards"></div>
+
+                    <!-- Report New Issue -->
+                    <div class="report-form" style="margin-top:var(--space-6);">
+                        <h4>📍 แจ้งปัญหาใหม่ (ณ ตำแหน่งปัจจุบัน)</h4>
+                        <div class="form-group" style="margin-bottom:var(--space-3);">
+                            <select class="form-select" id="reportType"
+                                style="background:rgba(255,255,255,0.1);color:white;border-color:rgba(255,255,255,0.2);">
+                                <option value="">เลือกประเภทปัญหา</option>
+                                <option value="trash">🗑️ ถังขยะเต็ม/ล้น</option>
+                                <option value="water">💧 น้ำขัง/คลองเสีย</option>
+                                <option value="air">🚬 มลพิษทางอากาศ</option>
+                                <option value="noise">🔊 มลพิษทางเสียง</option>
+                                <option value="disease">🦠 จุดเสี่ยงเชื้อโรค</option>
+                                <option value="deforest">🌳 ตัดไม้/ทำลายป่า</option>
+                                <option value="fire">🔥 จุดเสี่ยงไฟไหม้</option>
+                                <option value="pm25">🌫️ PM2.5 สูง</option>
+                                <option value="bicycle">🚲 จุดยืมจักรยาน</option>
+                                <option value="other">📋 อื่นๆ</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:var(--space-3);">
+                            <textarea id="reportDesc" placeholder="อธิบายปัญหาที่พบ..." rows="3"
+                                style="width:100%;padding:var(--space-3);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius-sm);background:rgba(255,255,255,0.1);color:white;font-family:var(--font-body);outline:none;resize:vertical;"></textarea>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="submitReport()">
+                            📤 ส่งรายงาน
+                        </button>
+                    </div>
+
+                    <!-- Route Planner -->
+                    <div class="route-planner-section" style="margin-top:var(--space-6);">
+                        <h4>🗺️ วางแผนเส้นทางคาร์บอนต่ำ</h4>
+                        <p style="font-size:var(--text-xs);color:rgba(255,255,255,0.5);margin-bottom:var(--space-3);">
+                            ปักมุดจุดหมาย แล้วเปรียบเทียบคาร์บอนแต่ละวิธีเดินทาง
+                        </p>
+
+                        <div class="form-group" style="margin-bottom:var(--space-3);">
+                            <label
+                                style="font-size:var(--text-xs);color:rgba(255,255,255,0.6);display:block;margin-bottom:var(--space-1);">📍
+                                จุดเริ่มต้น</label>
+                            <div style="display:flex;gap:var(--space-2);">
+                                <input type="text" id="routeStart" placeholder="ตำแหน่งปัจจุบัน" readonly
+                                    style="flex:1;padding:var(--space-2) var(--space-3);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius-sm);background:rgba(255,255,255,0.1);color:white;font-family:var(--font-body);font-size:var(--text-sm);outline:none;">
+                                <button class="btn btn-sm" onclick="setRouteStart()"
+                                    style="background:rgba(72,202,228,0.3);color:#48CAE4;border:1px solid rgba(72,202,228,0.4);white-space:nowrap;">📍
+                                    GPS</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:var(--space-3);">
+                            <label
+                                style="font-size:var(--text-xs);color:rgba(255,255,255,0.6);display:block;margin-bottom:var(--space-1);">🏁
+                                จุดหมายปลายทาง</label>
+                            <div style="display:flex;gap:var(--space-2);">
+                                <input type="text" id="routeEnd" placeholder="คลิกบนแผนที่เพื่อปักมุด" readonly
+                                    style="flex:1;padding:var(--space-2) var(--space-3);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius-sm);background:rgba(255,255,255,0.1);color:white;font-family:var(--font-body);font-size:var(--text-sm);outline:none;">
+                                <button class="btn btn-sm" id="btnPickDest" onclick="enableDestinationPick()"
+                                    style="background:rgba(255,214,10,0.3);color:#FFD60A;border:1px solid rgba(255,214,10,0.4);white-space:nowrap;">🖱️
+                                    ปักมุด</button>
+                            </div>
+                        </div>
+
+                        <!-- Transport Mode Selector -->
+                        <div class="route-modes" id="routeModes">
+                            <button class="route-mode-btn active" data-mode="walk"
+                                onclick="selectRouteMode('walk', this)">🚶 เดิน</button>
+                            <button class="route-mode-btn" data-mode="bike" onclick="selectRouteMode('bike', this)">🚴
+                                จักรยาน</button>
+                            <button class="route-mode-btn" data-mode="bus" onclick="selectRouteMode('bus', this)">🚌
+                                สาธารณะ</button>
+                            <button class="route-mode-btn" data-mode="car" onclick="selectRouteMode('car', this)">🚗
+                                รถยนต์</button>
+                        </div>
+
+                        <button class="btn btn-primary btn-sm btn-block" onclick="calculateRoute()"
+                            style="margin-top:var(--space-3);">
+                            🗺️ คำนวณเส้นทาง
+                        </button>
+
+                        <!-- Route Results -->
+                        <div class="route-results" id="routeResults" style="display:none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/map.js"></script>
+</body>
+
+</html>
